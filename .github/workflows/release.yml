@@ -39,9 +39,9 @@ jobs:
         with:
           name: packages
           path: dist
-      - name: Publish v2.3.0 only
+      - name: Publish v2.4.0 only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(jq -r .version package.json)" = 2.3.0 || exit 0
-          gh release create v2.3.0 dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Limbus v2.3.0' --notes '新增 E.G.O 和饰品组合筛选，优化收藏错误提示。'
+          test "$(jq -r .version package.json)" = 2.4.0 || exit 0
+          gh release create v2.4.0 dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Limbus v2.4.0' --notes '新增 E.G.O 消耗与技能对比、饰品效果对比。'
